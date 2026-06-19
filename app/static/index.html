@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>TaskFlow</title>
+    <!-- Socket.IO client -->
+    <script src="https://cdn.socket.io/4.7.2/socket.io.min.js"></script>
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="/static/css/style.css" />
+</head>
+
+<body>
+    <!-- Navigation -->
+    <nav id="navbar" style="display:none;">
+        <div class="nav-container">
+            <span class="brand">📋 TaskFlow</span>
+            <div>
+                <span id="user-name"></span>
+                <button id="logout-btn" class="danger">Logout</button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Pages -->
+    <!-- Login -->
+    <div id="page-login" class="page active">
+        <div class="auth-container">
+            <h1>TaskFlow</h1>
+            <h2>Login</h2>
+            <form id="login-form">
+                <input type="email" id="login-email" placeholder="Email" required />
+                <input type="password" id="login-password" placeholder="Password" required />
+                <button type="submit">Login</button>
+            </form>
+            <p>Don't have an account? <a href="#" id="go-to-register">Register</a></p>
+            <div id="login-error" class="error-msg"></div>
+        </div>
+    </div>
+
+    <!-- Register -->
+    <div id="page-register" class="page">
+        <div class="auth-container">
+            <h1>TaskFlow</h1>
+            <h2>Register</h2>
+            <form id="register-form">
+                <input type="text" id="register-name" placeholder="Full Name" required />
+                <input type="email" id="register-email" placeholder="Email" required />
+                <input type="password" id="register-password" placeholder="Password (min 6)" required />
+                <button type="submit">Register</button>
+            </form>
+            <p>Already have an account? <a href="#" id="go-to-login">Login</a></p>
+            <div id="register-error" class="error-msg"></div>
+        </div>
+    </div>
+
+    <!-- Dashboard -->
+    <div id="page-dashboard" class="page">
+        <div class="container">
+            <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:1rem;">
+                <h2>My Projects</h2>
+                <button id="create-project-btn">+ New Project</button>
+            </div>
+            <div id="projects-list" class="projects-grid"></div>
+        </div>
+        <!-- Create Project Modal -->
+        <div id="create-project-modal" class="modal hidden">
+            <div class="modal-content">
+                <span class="close">&times;</span>
+                <h3>Create Project</h3>
+                <form id="create-project-form">
+                    <input type="text" id="project-name" placeholder="Project Name" required />
+                    <textarea id="project-desc" placeholder="Description (optional)"></textarea>
+                    <button type="submit" class="success">Create</button>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- Project Detail -->
+    <div id="page-project-detail" class="page">
+        <div class="container">
+            <button id="back-to-dashboard" class="danger" style="margin-bottom:1rem;">← Back</button>
+            <div id="project-detail-content">
+                <!-- dynamically filled -->
+            </div>
+        </div>
+    </div>
+
+    <!-- Hidden templates for JS (not required, but we keep all IDs) -->
+    <div style="display:none;">
+        <!-- Project header -->
+        <div id="project-header"></div>
+        <!-- Members section -->
+        <div id="members-section">
+            <h4>Members</h4>
+            <div id="members-list"></div>
+            <div style="margin-top:0.5rem;">
+                <input type="email" id="add-member-email" placeholder="Email to add" />
+                <button id="add-member-btn">Add</button>
+            </div>
+        </div>
+        <!-- Tasks section -->
+        <div id="tasks-section">
+            <h4>Tasks</h4>
+            <button id="create-task-btn" class="success">+ New Task</button>
+            <div id="tasks-list"></div>
+        </div>
+        <!-- Files section -->
+        <div id="files-section">
+            <h4>Attachments</h4>
+            <div style="display:flex; gap:0.5rem; align-items:center;">
+                <input type="file" id="file-input" />
+                <button id="upload-file-btn">Upload</button>
+            </div>
+            <div id="files-list"></div>
+        </div>
+        <!-- Chat section -->
+        <div id="chat-section">
+            <h4>Chat</h4>
+            <div id="chat-messages" style="height:200px; overflow-y:auto; border:1px solid #ccc; padding:0.5rem; margin:0.5rem 0;"></div>
+            <div style="display:flex; gap:0.5rem;">
+                <input type="text" id="chat-input" placeholder="Type a message..." style="flex:1;" />
+                <button id="chat-send-btn">Send</button>
+            </div>
+        </div>
+        <!-- Modals -->
+        <div id="create-task-modal" class="modal hidden">
+            <div class="modal-content">
+                <span class="close">&times;</span>
+                <h3>Create Task</h3>
+                <form id="create-task-form">
+                    <input type="text" id="task-title" placeholder="Title" required />
+                    <textarea id="task-desc" placeholder="Description"></textarea>
+                    <input type="date" id="task-due" />
+                    <select id="task-assignee">
+                        <option value="">Unassigned</option>
+                    </select>
+                    <button type="submit" class="success">Create</button>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- JavaScript -->
+    <script src="/static/js/api.js"></script>
+    <script src="/static/js/auth.js"></script>
+    <script src="/static/js/app.js"></script>
+    <script src="/static/js/projects.js"></script>
+    <script src="/static/js/tasks.js"></script>
+    <script src="/static/js/files.js"></script>
+    <script src="/static/js/chat.js"></script>
+</body>
+
+</html>
